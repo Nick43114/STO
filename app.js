@@ -26,7 +26,12 @@
     mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/>',
     chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
     cam: '<rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>',
-    shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>'
+    shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>',
+    battery: '<rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 11v2M7 12h4M9 10v4"/>',
+    bulb: '<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/>',
+    alert: '<path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/>',
+    key: '<circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3L21 2M16 7l3 3M19 4l2 2"/>',
+    zap: '<path d="M13 2L3 14h9l-1 8 10-12h-9z"/>'
   };
   const ic = (n, w = 1.8) => `<svg viewBox="0 0 24 24" fill="none" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
 
@@ -106,7 +111,7 @@
   // ---------- Картки ----------
   function serviceCard(s) {
     return `<article class="card">
-      <a class="card__img" href="#/book?service=${encodeURIComponent(s.id)}"><img src="${esc(s.img || "")}" alt="${esc(s.name)}" loading="lazy"><span class="badge">від ${money(s.price)}</span></a>
+      <a class="card__img" href="#/book?service=${encodeURIComponent(s.id)}"><img src="${esc(s.img || "")}" alt="${esc(s.name)}"><span class="badge">від ${money(s.price)}</span></a>
       <div class="card__body"><h3>${esc(s.name)}</h3><p>${esc(s.desc || "")}</p>
         <div class="card__meta"><span class="dur">${duration(s.durationMin)}</span>
           <a class="btn btn--sm" href="#/book?service=${encodeURIComponent(s.id)}">Записатися</a></div></div></article>`;
@@ -209,21 +214,29 @@
   // ---------- Сторінки ----------
   const views = {
     "/": () => `
-      <section class="hero" style="--hero:url('${esc(C.photos.hero || "")}')"><div class="hero__in">
-        <span class="eyebrow">Автоелектрика · діагностика · сервіс</span>
-        <h1>${esc(C.name)}</h1><p class="hero__lead">${esc(C.slogan)}</p>
-        <div class="hero__cta"><a class="btn" href="#/book">Записатися онлайн</a>
-          <a class="btn btn--ghost" href="tel:${esc(C.contacts.phone)}">${esc(C.contacts.phoneText)}</a></div></div></section>
+      <section class="hero"><img class="hero__art" src="${esc(C.photos.hero || "")}" alt="">
+        <div class="hero__in">
+          <span class="eyebrow">Автоелектрика · діагностика · сервіс</span>
+          <h1>${esc(C.name)}</h1><p class="hero__lead">${esc(C.slogan)}</p>
+          <div class="hero__cta"><a class="btn" href="#/book">Записатися онлайн</a>
+            <a class="btn btn--ghost" href="tel:${esc(C.contacts.phone)}">${esc(C.contacts.phoneText)}</a></div></div></section>
       <div class="wrap"><div class="strip">
         <div class="strip__i">${ic("clock")}<div><b>Графік</b><span>${scheduleText()}</span></div></div>
         <div class="strip__i">${ic("pin")}<div><b>Адреса</b><span>${esc(C.contacts.address)}</span></div></div>
         <a class="strip__i" href="tel:${esc(C.contacts.phone)}">${ic("phone")}<div><b>Телефон</b><span>${esc(C.contacts.phoneText)}</span></div></a></div></div>
       <section class="wrap block"><div class="block__head"><h2>Послуги</h2><a href="#/services">Усі послуги</a></div>
         <div class="cards">${C.services.slice(0, 6).map(serviceCard).join("")}</div></section>
-      <section class="band"><div class="wrap"><h2>Як це працює</h2>
+      <section class="wrap block"><div class="block__head"><h2>Коли час до електрика</h2></div>
+        <div class="sym">${C.symptoms.map(x => `<div class="sym__i"><span class="sym__ic">${ic(x.icon, 1.7)}</span><div><b>${esc(x.t)}</b><span>${esc(x.d)}</span></div></div>`).join("")}</div>
+        <p class="sym__cta"><a class="btn" href="#/book">Записатися на діагностику</a></p></section>
+      <section class="wrap block"><div class="block__head"><h2>Наші роботи</h2></div>
+        <div class="works">${C.works.map(w => `<figure class="work"><img src="${esc(w.img)}" alt="${esc(w.t)}"><figcaption><b>${esc(w.t)}</b><span>${esc(w.d)}</span></figcaption></figure>`).join("")}</div></section>
+      <section class="band"><div class="wrap"><h2>Як ми працюємо</h2>
         <ol class="steps">${C.steps.map(s => `<li><b>${esc(s.t)}</b><span>${esc(s.d)}</span></li>`).join("")}</ol></div></section>
+      <section class="wrap block"><div class="block__head"><h2>Наші майстри</h2></div>
+        <div class="team">${C.team.map(m => `<article class="member"><img src="${esc(m.img)}" alt="${esc(m.role)}"><div><b>${esc(m.role)}</b><span>${esc(m.text)}</span></div></article>`).join("")}</div></section>
       <section class="wrap block"><div class="block__head"><h2>Чому ми</h2></div>
-        <div class="adv">${C.advantages.map((a, i) => `<div class="adv__i">${ic(["clock", "shield", "chat"][i % 3], 1.6)}<div><b>${esc(a.title)}</b><span>${esc(a.text)}</span></div></div>`).join("")}</div></section>
+        <div class="adv">${C.advantages.map((a, i) => `<div class="adv__i">${ic(["clock", "shield", "chat", "zap"][i % 4], 1.6)}<div><b>${esc(a.title)}</b><span>${esc(a.text)}</span></div></div>`).join("")}</div></section>
       <section class="cta"><div class="wrap"><div><h2>Потрібна допомога з авто?</h2><p>Запишіться на зручну годину або зателефонуйте.</p></div>
         <a class="btn btn--dark" href="#/book">Записатися</a></div></section>`,
     "/services": () => `<div class="wrap"><div class="page-title"><h1>Послуги</h1><p class="muted">Ціни орієнтовні — точну вартість узгоджуємо до початку робіт.</p></div>
