@@ -1,6 +1,5 @@
-const CACHE = "sto-v3";
-const SHELL = ["./", "index.html", "styles.css", "app.js", "config.js", "manifest.webmanifest",
-  "icons/icon-192.png", "icons/icon-512.png"];
+const CACHE = "sto-v4";
+const SHELL = ["./", "index.html", "styles.css", "app.js", "config.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "img/hero.svg", "img/svc-battery.svg", "img/svc-diag.svg", "img/svc-elec.svg", "img/svc-gen.svg", "img/svc-install.svg", "img/svc-light.svg", "img/svc-starter.svg", "img/svc-tire-change.svg", "img/svc-tire-season.svg", "img/svc-wiring.svg"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

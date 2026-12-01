@@ -3,17 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>АвтоПрестиж — запис онлайн</title>
-<meta name="theme-color" content="#14171c">
+<title>АвтоПрестиж — автоелектрика та сервіс</title>
+<meta name="description" content="Автоелектрика та сервіс. Запис на точну годину онлайн.">
+<meta name="theme-color" content="#111315">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<header class="site-header">
+  <div class="wrap bar">
+    <a href="#/" class="logo"><img id="brand-logo" alt=""><span id="brand-name"></span></a>
+    <nav class="nav" id="nav" aria-label="Розділи"></nav>
+    <a class="hphone" id="hphone" href="#"></a>
+    <a class="btn btn--sm bar__book" href="#/book">Записатися</a>
+  </div>
+</header>
+
+<main id="view" tabindex="-1"></main>
+<footer class="site-footer" id="footer"></footer>
+<nav class="tabbar" id="tabbar" aria-label="Розділи"></nav>
+
 <div id="install-banner" class="install" hidden role="dialog" aria-live="polite">
   <button class="install__close" id="install-close" type="button" aria-label="Закрити">×</button>
   <div class="install__head">
@@ -29,22 +46,8 @@
     <li>Натисніть «Додати».</li>
   </ol>
   <p class="install__hint" id="install-hint" hidden></p>
-  <button class="btn btn--small" id="install-btn" type="button"></button>
+  <button class="btn btn--sm" id="install-btn" type="button"></button>
 </div>
-
-<header class="topbar">
-  <a href="#/" class="brand"><img id="brand-logo" alt=""><span id="brand-name"></span></a>
-</header>
-
-<main id="view" tabindex="-1"></main>
-
-<nav class="tabbar" aria-label="Розділи">
-  <a href="#/" data-route="/"><span>🏠</span>Головна</a>
-  <a href="#/services" data-route="/services"><span>🔧</span>Послуги</a>
-  <a href="#/book" data-route="/book"><span>📅</span>Запис</a>
-  <a href="#/faq" data-route="/faq"><span>❓</span>Питання</a>
-  <a href="#/contacts" data-route="/contacts"><span>📍</span>Контакти</a>
-</nav>
 
 <script src="config.js"></script>
 <script src="app.js"></script>

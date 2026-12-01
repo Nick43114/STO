@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">
+<defs><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#252a30" stroke-width="1"/></pattern>
+<linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient></defs>
+<rect width="800" height="500" fill="#16181b"/><rect width="800" height="500" fill="url(#g)"/>
+<g stroke-linecap="round" stroke-linejoin="round"><path d="M400 80 L560 135 V260 C560 345 490 395 400 430 C310 395 240 345 240 260 V135Z" fill="#1f2328" stroke="#ffd21f" stroke-width="6"/>
+<polyline points="325,255 385,315 485,195" fill="none" stroke="#ffd21f" stroke-width="16"/>
+<path d="M170 200 C140 250 140 270 170 320" fill="none" stroke="#ece9e1" stroke-width="4"/><path d="M630 200 C660 250 660 270 630 320" fill="none" stroke="#ece9e1" stroke-width="4"/>
+<path d="M130 170 C85 245 85 275 130 350" fill="none" stroke="#ece9e1" stroke-width="4" opacity=".5"/><path d="M670 170 C715 245 715 275 670 350" fill="none" stroke="#ece9e1" stroke-width="4" opacity=".5"/></g><rect width="800" height="500" fill="url(#v)"/></svg>
