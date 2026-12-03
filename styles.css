@@ -403,3 +403,63 @@ a.crow:hover{border-color:var(--ink)}
 .pick__ph{display:flex;align-items:center;justify-content:center;background:var(--ink)}
 .pick__ph svg{width:28px;height:28px;stroke:var(--y)}
 @media (min-width:960px){.tiles{grid-template-columns:repeat(4,1fr)}}
+
+/* ===== Мобільна навігація: бургер замість нижньої панелі ===== */
+.site-header{transition:transform .32s cubic-bezier(.2,.7,.2,1)}
+.site-header.hide{transform:translateY(-100%)}
+.bar{gap:10px}
+.logo{font-size:1.1rem;margin-right:auto;min-width:0}
+.logo img{width:30px;height:30px}
+.bar__book{display:inline-flex;padding:11px 14px;font-size:.82rem}
+.bk-s{display:none}
+.burger{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:0 9px;margin-right:-9px;background:transparent;border:0;cursor:pointer;flex:none}
+.burger span{display:block;height:3px;background:#fff;transition:transform .3s,opacity .2s}
+.burger.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.menu{position:fixed;left:0;right:0;bottom:0;top:calc(var(--bar-h) + 3px + env(safe-area-inset-top));z-index:39;background:var(--ink);color:#fff;
+  overflow:auto;padding:8px 16px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;animation:menuin .3s ease both}
+.menu[hidden]{display:none !important}
+@keyframes menuin{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+.menu__nav a{display:flex;align-items:center;gap:16px;padding:20px 4px;border-bottom:1px solid #2a2e33;font:600 1.5rem var(--head);text-transform:uppercase;letter-spacing:.04em}
+.menu__nav a svg{width:28px;height:28px;stroke:var(--y);flex:none}
+.menu__nav a.active{color:var(--y)}
+.menu__foot{margin-top:auto;padding-top:24px}
+.menu__foot p{color:#bdb9ae;margin:14px 0 0;text-align:center}
+body.noscroll{overflow:hidden}
+.tabbar{display:none !important}
+main{padding-bottom:24px}
+.site-footer{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+@media (max-width:420px){.bk-l{display:none}.bk-s{display:inline}}
+
+/* Підказка «на головний екран»: над панеллю Safari */
+.install{bottom:calc(14px + env(safe-area-inset-bottom));max-height:calc(100vh - 120px)}
+@supports (-webkit-touch-callout:none){.install{bottom:calc(86px + env(safe-area-inset-bottom))}}
+
+/* ===== Вибір послуги: картки з великими фото ===== */
+.pick-list{grid-template-columns:repeat(2,1fr);gap:10px}
+.pick{flex-direction:column;align-items:stretch;gap:0;padding:0}
+.pick__img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.pick__body{padding:10px 12px 13px}
+.pick__body b{font-size:.92rem;line-height:1.2}
+.pick__body small{font-size:.82rem}
+.pick--on{border-color:var(--ink);box-shadow:0 0 0 3px var(--y)}
+.pick-list--sel{grid-template-columns:1fr}
+.pick-list--sel .pick{flex-direction:row;align-items:center;gap:14px;padding:10px 14px 10px 10px}
+.pick-list--sel .pick__img{width:116px;flex:none}
+.pick-list--sel .pick__body{padding:0;flex:1}
+.pick-list--sel .pick__body b{font-size:1.02rem}
+
+@media (min-width:960px){
+  .burger,.menu{display:none !important}
+  .bar{gap:18px}
+  .logo{font-size:1.4rem}
+  .logo img{width:34px;height:34px}
+  .bar__book{padding:12px 18px;font-size:.88rem}
+  .bk-l{display:inline}.bk-s{display:none}
+  main{padding-bottom:0}
+  .site-footer{padding-bottom:36px}
+  .pick-list{grid-template-columns:repeat(3,1fr);gap:14px}
+  .pick-list--sel{grid-template-columns:1fr}
+  .pick__body b{font-size:1rem}
+}

@@ -101,7 +101,29 @@
   $("#hphone").textContent = C.contacts.phoneText;
   $("#hphone").href = "tel:" + C.contacts.phone;
   $("#nav").innerHTML = NAV.map(n => `<a href="#${n[0]}" data-route="${n[0]}">${n[1]}</a>`).join("");
-  $("#tabbar").innerHTML = NAV.map(n => `<a href="#${n[0]}" data-route="${n[0]}">${ic(n[2], 1.7)}${n[1]}</a>`).join("");
+  $("#menu").innerHTML = `<nav class="menu__nav" aria-label="Розділи">${NAV.map(n => `<a href="#${n[0]}" data-route="${n[0]}">${ic(n[2], 1.6)}<span>${n[1]}</span></a>`).join("")}</nav>
+    <div class="menu__foot"><a class="btn btn--block" href="tel:${esc(C.contacts.phone)}">${esc(C.contacts.phoneText)}</a>
+      <p>${esc(C.contacts.address)}</p></div>`;
+  // бургер-меню (телефон)
+  const burger = $("#burger"), menu = $("#menu");
+  function setMenu(open) {
+    menu.hidden = !open; burger.classList.toggle("open", open);
+    burger.setAttribute("aria-expanded", open); document.body.classList.toggle("noscroll", open);
+    if (open) $("header").classList.remove("hide");
+  }
+  burger.addEventListener("click", () => setMenu(menu.hidden));
+  menu.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+  window.addEventListener("resize", () => { if (window.innerWidth >= 960) setMenu(false); });
+  // шапка ховається, коли гортаєш вниз, і з'являється, коли вгору
+  let lastY = window.scrollY;
+  window.addEventListener("scroll", () => {
+    const y = window.scrollY, dy = y - lastY;
+    if (Math.abs(dy) < 8) return;
+    if (!menu.hidden) { lastY = y; return; }
+    $("header").classList.toggle("hide", dy > 0 && y > 140);
+    lastY = y;
+  }, { passive: true });
   $("#footer").innerHTML = `<div class="wrap">
     <div><h4>${esc(C.name)}</h4><p style="margin:0">${esc(C.slogan)}</p></div>
     <div><h4>Розділи</h4><ul>${NAV.map(n => `<li><a href="#${n[0]}">${n[1]}</a></li>`).join("")}</ul></div>
@@ -168,7 +190,7 @@
     const svc = serviceById(B.serviceId);
     let html = `<div class="page-title"><h1>Запис</h1><p class="muted">Оберіть послугу, дату й вільну годину.</p></div>` + stepTitle(1, "Послуга");
     html += svc && !B.changing
-      ? `<div class="pick-list">${pickCard(svc, true)}</div>`
+      ? `<div class="pick-list pick-list--sel">${pickCard(svc, true)}</div>`
       : `<div class="pick-list">${C.services.map(x => pickCard(x, x.id === B.serviceId)).join("")}</div>`;
     if (svc) {
       html += stepTitle(2, "Дата") + `<div class="days" id="b-days">${bookableDays().map(x =>
@@ -276,6 +298,7 @@
     $("#view").innerHTML = views[currentPath]();
     document.querySelectorAll("[data-route]").forEach(a => a.classList.toggle("active", a.dataset.route === currentPath));
     window.scrollTo(0, 0);
+    $("header").classList.remove("hide");
     if (currentPath !== "/book") motion();
   }
   // ---------- Рух: поява при прокручуванні й лічильники ----------
