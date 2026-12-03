@@ -110,11 +110,18 @@
 
   // ---------- Картки ----------
   function serviceCard(s) {
+    const link = `#/book?service=${encodeURIComponent(s.id)}`;
+    if (!s.img) {   // послуга без фото — компактна картка без зображення
+      return `<article class="card card--plain">
+        <div class="card__body"><span class="plain__ic">${ic(s.ico || "tool", 1.6)}</span><h3>${esc(s.name)}</h3><p>${esc(s.desc || "")}</p>
+          <div class="card__meta"><span class="price-tag">від ${money(s.price)}</span><span class="dur">${duration(s.durationMin)}</span></div>
+          <a class="btn btn--sm" href="${link}" style="align-self:flex-start;margin-top:4px">Записатися</a></div></article>`;
+    }
     return `<article class="card">
-      <a class="card__img" href="#/book?service=${encodeURIComponent(s.id)}"><img src="${esc(s.img || "")}" alt="${esc(s.name)}"><span class="badge">від ${money(s.price)}</span></a>
+      <a class="card__img" href="${link}"><img src="${esc(s.img)}" alt="${esc(s.name)}"><span class="badge">від ${money(s.price)}</span></a>
       <div class="card__body"><h3>${esc(s.name)}</h3><p>${esc(s.desc || "")}</p>
         <div class="card__meta"><span class="dur">${duration(s.durationMin)}</span>
-          <a class="btn btn--sm" href="#/book?service=${encodeURIComponent(s.id)}">Записатися</a></div></div></article>`;
+          <a class="btn btn--sm" href="${link}">Записатися</a></div></div></article>`;
   }
 
   // ---------- Контакти ----------
@@ -152,7 +159,7 @@
   function stepTitle(n, t) { return `<div class="step"><span class="step__n">${n}</span><h2>${t}</h2></div>`; }
   function pickCard(s, selected) {
     return `<button type="button" class="pick${selected ? " pick--on" : ""}" data-service="${esc(s.id)}">
-      <img class="pick__img" src="${esc(s.img || "")}" alt="">
+      ${s.img ? `<img class="pick__img" src="${esc(s.img)}" alt="">` : `<span class="pick__img pick__ph">${ic(s.ico || "tool", 1.6)}</span>`}
       <span class="pick__body"><b>${esc(s.name)}</b><small>${duration(s.durationMin)} · від ${money(s.price)}</small></span>
       ${selected ? '<span class="pick__change">Змінити</span>' : ""}</button>`;
   }
@@ -231,8 +238,6 @@
       <section class="wrap block"><div class="block__head"><h2>Коли час до електрика</h2></div>
         <div class="sym">${C.symptoms.map(x => `<div class="sym__i"><span class="sym__ic">${ic(x.icon, 1.7)}</span><div><b>${esc(x.t)}</b><span>${esc(x.d)}</span></div></div>`).join("")}</div>
         <p class="sym__cta"><a class="btn" href="#/book">Записатися на діагностику</a></p></section>
-      <section class="wrap block"><div class="block__head"><h2>Наші роботи</h2></div>
-        <div class="works">${C.works.map(w => `<figure class="work"><img src="${esc(w.img)}" alt="${esc(w.t)}"><figcaption><b>${esc(w.t)}</b><span>${esc(w.d)}</span></figcaption></figure>`).join("")}</div></section>
       <section class="tl-sec"><div class="wrap tl">
         <div class="tl__intro"><h2>Як ми працюємо</h2>
           <p class="muted">Від заявки до видачі авто: кожен етап прозорий, ціну називаємо до початку робіт.</p>

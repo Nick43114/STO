@@ -393,3 +393,13 @@ a.crow:hover{border-color:var(--ink)}
   .feat .adv{grid-template-columns:repeat(4,1fr);gap:0 28px}
   .feat .adv__i{grid-template-columns:1fr;gap:12px;align-items:start;border-top:3px solid var(--y);padding-top:18px}
 }
+
+/* Послуги без фото */
+.card--plain{border-top:4px solid var(--y)}
+.card--plain .card__body{padding:20px}
+.plain__ic{width:46px;height:46px;background:var(--ink);display:flex;align-items:center;justify-content:center;margin-bottom:4px}
+.plain__ic svg{width:26px;height:26px;stroke:var(--y)}
+.price-tag{background:var(--y);color:var(--ink);font:600 1rem var(--head);letter-spacing:.04em;padding:5px 12px}
+.pick__ph{display:flex;align-items:center;justify-content:center;background:var(--ink)}
+.pick__ph svg{width:28px;height:28px;stroke:var(--y)}
+@media (min-width:960px){.tiles{grid-template-columns:repeat(4,1fr)}}
