@@ -224,6 +224,8 @@
         <div class="strip__i">${ic("clock")}<div><b>Графік</b><span>${scheduleText()}</span></div></div>
         <div class="strip__i">${ic("pin")}<div><b>Адреса</b><span>${esc(C.contacts.address)}</span></div></div>
         <a class="strip__i" href="tel:${esc(C.contacts.phone)}">${ic("phone")}<div><b>Телефон</b><span>${esc(C.contacts.phoneText)}</span></div></a></div></div>
+      <section class="wrap block"><div class="block__head"><h2>Напрямки</h2></div>
+        <div class="tiles">${C.categories.map(k => `<a class="tile" href="#/book?service=${encodeURIComponent(k.service)}"><img src="${esc(k.img)}" alt=""><span class="tile__cap"><span class="tile__ic">${ic(k.icon, 1.7)}</span><b>${esc(k.t)}</b><i aria-hidden="true">→</i></span></a>`).join("")}</div></section>
       <section class="wrap block"><div class="block__head"><h2>Послуги</h2><a href="#/services">Усі послуги</a></div>
         <div class="cards">${C.services.slice(0, 6).map(serviceCard).join("")}</div></section>
       <section class="wrap block"><div class="block__head"><h2>Коли час до електрика</h2></div>
@@ -231,12 +233,18 @@
         <p class="sym__cta"><a class="btn" href="#/book">Записатися на діагностику</a></p></section>
       <section class="wrap block"><div class="block__head"><h2>Наші роботи</h2></div>
         <div class="works">${C.works.map(w => `<figure class="work"><img src="${esc(w.img)}" alt="${esc(w.t)}"><figcaption><b>${esc(w.t)}</b><span>${esc(w.d)}</span></figcaption></figure>`).join("")}</div></section>
-      <section class="band"><div class="wrap"><h2>Як ми працюємо</h2>
-        <ol class="steps">${C.steps.map(s => `<li><b>${esc(s.t)}</b><span>${esc(s.d)}</span></li>`).join("")}</ol></div></section>
+      <section class="tl-sec"><div class="wrap tl">
+        <div class="tl__intro"><h2>Як ми працюємо</h2>
+          <p class="muted">Від заявки до видачі авто: кожен етап прозорий, ціну називаємо до початку робіт.</p>
+          <div class="stat"><b data-count="${C.services.length}">0</b><span>послуг<br>автоелектрики й сервісу</span></div>
+          <div class="stat"><b data-count="${C.boxes}">0</b><span>${C.boxes < 5 ? "бокси" : "боксів"}<br>для вашого авто</span></div>
+          <div class="stat"><b data-count="${C.bookingDaysAhead}">0</b><span>днів<br>запис наперед</span></div></div>
+        <ol class="tl__list">${C.steps.map((st, i) => `<li class="tl__i"><span class="tl__n">0${i + 1}</span>
+          <div class="tl__card"><div><h3>${esc(st.t)}</h3><p>${esc(st.d)}</p></div>${st.btn ? `<a class="btn btn--sm" href="${esc(st.btn.href)}">${esc(st.btn.label)}</a>` : ""}</div></li>`).join("")}</ol></div></section>
       <section class="wrap block"><div class="block__head"><h2>Наші майстри</h2></div>
         <div class="team">${C.team.map(m => `<article class="member"><img src="${esc(m.img)}" alt="${esc(m.role)}"><div><b>${esc(m.role)}</b><span>${esc(m.text)}</span></div></article>`).join("")}</div></section>
-      <section class="wrap block"><div class="block__head"><h2>Чому ми</h2></div>
-        <div class="adv">${C.advantages.map((a, i) => `<div class="adv__i">${ic(["clock", "shield", "chat", "zap"][i % 4], 1.6)}<div><b>${esc(a.title)}</b><span>${esc(a.text)}</span></div></div>`).join("")}</div></section>
+      <section class="feat"><div class="wrap"><div class="block__head"><h2>Чому ми</h2></div>
+        <div class="adv">${C.advantages.map((a, i) => `<div class="adv__i">${ic(["clock", "shield", "chat", "zap"][i % 4], 1.5)}<div><b>${esc(a.title)}</b><span>${esc(a.text)}</span></div></div>`).join("")}</div></div></section>
       <section class="cta"><div class="wrap"><div><h2>Потрібна допомога з авто?</h2><p>Запишіться на зручну годину або зателефонуйте.</p></div>
         <a class="btn btn--dark" href="#/book">Записатися</a></div></section>`,
     "/services": () => `<div class="wrap"><div class="page-title"><h1>Послуги</h1><p class="muted">Ціни орієнтовні — точну вартість узгоджуємо до початку робіт.</p></div>
@@ -263,6 +271,36 @@
     $("#view").innerHTML = views[currentPath]();
     document.querySelectorAll("[data-route]").forEach(a => a.classList.toggle("active", a.dataset.route === currentPath));
     window.scrollTo(0, 0);
+    if (currentPath !== "/book") motion();
+  }
+  // ---------- Рух: поява при прокручуванні й лічильники ----------
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let io = null;
+  const REVEAL = ".block__head,.strip__i,.tile,.card,.sym__i,.work,.member,.adv__i,.tl__intro>*,.tl__i,.cta .wrap,.page-title,.faq>*,.contacts>*,.price";
+  function countUp(el) {
+    const end = +el.dataset.count, t0 = performance.now(), dur = 1300;
+    if (reduceMotion) { el.textContent = end; return; }
+    const tick = t => { const k = Math.min(1, (t - t0) / dur); el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }
+  function motion() {
+    if (io) io.disconnect();
+    const counters = document.querySelectorAll("[data-count]");
+    if (reduceMotion || !("IntersectionObserver" in window)) { counters.forEach(countUp); return; }
+    io = new IntersectionObserver(entries => entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      const el = en.target; io.unobserve(el);
+      if (el.dataset.count !== undefined) { countUp(el); return; }
+      el.classList.add("in");
+      setTimeout(() => el.classList.remove("rv", "in"), 1100);   // далі працюють звичайні стилі (hover тощо)
+    }), { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    document.querySelectorAll(REVEAL).forEach(el => {
+      if (el.classList.contains("tile") && window.innerWidth < 640) return;   // на телефоні плитки — горизонтальна стрічка
+      const sib = [...el.parentElement.children].filter(x => x.matches(REVEAL));
+      el.style.setProperty("--d", Math.min(sib.indexOf(el), 6));
+      el.classList.add("rv"); io.observe(el);
+    });
+    counters.forEach(el => io.observe(el));
   }
   window.addEventListener("hashchange", route);
   document.addEventListener("click", e => {
