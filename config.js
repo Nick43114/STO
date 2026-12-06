@@ -12,7 +12,7 @@ window.STUDIO_CONFIG = {
 
   // Фото (замініть шляхи або посилання на власні)
   photos: {
-    hero: "img/hero2.svg", // фото шапки; замініть на своє (наприклад, "photos/hero.jpg")
+    hero: "img/svc-elec.jpg", // фото шапки; замініть на своє
     gallery: []          // наприклад: ["photos/1.jpg", "photos/2.jpg"]
   },
 

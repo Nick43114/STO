@@ -522,3 +522,13 @@ main{overflow-x:clip}
 @supports (-webkit-touch-callout:none){.install{bottom:calc(30px + env(safe-area-inset-bottom)) !important}.totop{bottom:calc(30px + env(safe-area-inset-bottom))}}
 .brand__w + span{display:none}
 .brand img{height:72px;width:auto;max-width:80%;object-fit:contain}
+
+/* Головна: справжнє фото замість ілюстрації */
+.hero__art{animation:none;object-position:center 40%}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+@media (max-width:959px){.hero__art{aspect-ratio:16/10}}
+@media (min-width:960px){
+  .hero__art{object-position:center 35%}
+  .hero::before{background:linear-gradient(90deg,#111315 0%,rgba(17,19,21,.92) 32%,rgba(17,19,21,.35) 70%,rgba(17,19,21,.2) 100%);z-index:0}
+  .hero__in{position:relative;z-index:1}
+}
