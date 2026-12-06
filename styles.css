@@ -532,3 +532,10 @@ main{overflow-x:clip}
   .hero::before{background:linear-gradient(90deg,#111315 0%,rgba(17,19,21,.92) 32%,rgba(17,19,21,.35) 70%,rgba(17,19,21,.2) 100%);z-index:0}
   .hero__in{position:relative;z-index:1}
 }
+
+/* Таблиця цін на телефоні — без обрізання */
+@media (max-width:640px){
+  .price{width:100%;table-layout:auto;font-size:.88rem}
+  .price td,.price th{padding:10px 6px}
+  .price td:last-child a{white-space:normal;font-size:.8rem}
+}
