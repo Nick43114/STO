@@ -106,8 +106,13 @@
       <p>${esc(C.contacts.address)}</p></div>`;
   // бургер-меню (телефон)
   const burger = $("#burger"), menu = $("#menu");
+  // Плаваюча кнопка меню (внизу): шапка не липне зверху, бо в браузері Telegram її перекриває адресний рядок
+  const fab = document.createElement("button");
+  fab.className = "fab"; fab.type = "button"; fab.setAttribute("aria-label", "Меню"); fab.innerHTML = "<span></span><span></span><span></span>";
+  document.body.appendChild(fab);
+  fab.addEventListener("click", () => setMenu(menu.hidden));
   function setMenu(open) {
-    menu.hidden = !open; burger.classList.toggle("open", open);
+    menu.hidden = !open; burger.classList.toggle("open", open); fab.classList.toggle("open", open);
     burger.setAttribute("aria-expanded", open); document.body.classList.toggle("noscroll", open);
     if (open) $("header").classList.remove("hide");
   }
@@ -431,6 +436,6 @@
   if (mq.addEventListener) mq.addEventListener("change", onMode);
 
   if ("serviceWorker" in navigator && location.protocol !== "file:") {
-    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => {}));
   }
 })();

@@ -1,4 +1,4 @@
-const CACHE = "sto-v16";
+const CACHE = "sto-v19";
 const SHELL = ["./", "index.html", "styles.css", "app.js", "config.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "img/svc-battery.jpg", "img/svc-diag.jpg", "img/svc-elec.jpg", "img/svc-gen.jpg", "img/svc-starter.jpg", "img/svc-wiring.jpg"];
 
 self.addEventListener("install", e => {
@@ -13,7 +13,7 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
   e.respondWith(
-    fetch(e.request).then(r => {
+    fetch(e.request, { cache: "no-store" }).then(r => {
       const copy = r.clone();
       caches.open(CACHE).then(c => c.put(e.request, copy));
       return r;

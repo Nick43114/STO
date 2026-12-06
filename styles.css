@@ -539,3 +539,20 @@ main{overflow-x:clip}
   .price td,.price th{padding:10px 6px}
   .price td:last-child a{white-space:normal;font-size:.8rem}
 }
+
+/* Телефон: шапка не липне (її перекривав адресний рядок Telegram/Safari), меню — плаваюча кнопка */
+@media (max-width:959px){
+  .site-header{position:relative !important;transform:none !important}
+  .menu{top:0 !important;padding-top:calc(96px + env(safe-area-inset-top));z-index:45}
+  .fab{position:fixed;left:16px;bottom:calc(30px + env(safe-area-inset-bottom));z-index:50;width:54px;height:54px;border-radius:50%;border:3px solid var(--y);background:var(--ink);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+  .fab span{display:block;width:22px;height:3px;background:var(--y);transition:transform .3s,opacity .2s}
+  .fab.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+  .fab.open span:nth-child(2){opacity:0}
+  .fab.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+  .install{left:84px !important;right:12px !important}
+}
+@media (min-width:960px){.fab{display:none}}
+@media (max-width:959px){
+  .install{left:12px !important;right:12px !important;bottom:calc(96px + env(safe-area-inset-bottom)) !important}
+  body.noscroll .install{display:none !important}
+}
