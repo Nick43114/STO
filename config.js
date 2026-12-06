@@ -86,7 +86,16 @@ window.STUDIO_CONFIG = {
   ],
 
   // Марки авто (головна). Можна додати власні логотипи: { name: "Toyota", img: "img/brands/toyota.svg" }
-  brands: ["Toyota","Volkswagen","Ford","Nissan","Honda","Renault","Peugeot","Fiat","Citroen","Hyundai","Kia","Mazda","Skoda","Subaru","BMW","Mercedes","Opel","Audi","Mitsubishi","Lexus","Dacia","Volvo","Land Rover","Chevrolet"],
+  brands: [
+    { name: "Skoda",      img: "img/brands/skoda.svg" },
+    { name: "Volkswagen", img: "img/brands/volkswagen.svg" },
+    { name: "Renault",    img: "img/brands/renault.svg" },
+    { name: "Toyota",     img: "img/brands/toyota.svg" },
+    { name: "BMW",        img: "img/brands/bmw.svg" },
+    { name: "Mercedes",   img: "img/brands/mercedes.svg" },
+    { name: "Chevrolet",  img: "img/brands/chevrolet.svg" },
+    { name: "Audi",       img: "img/brands/audi.svg" }
+  ],
   brandsMore: "І понад 100 інших марок",
 
   // Ознаки несправності (головна)

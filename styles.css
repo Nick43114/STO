@@ -510,3 +510,14 @@ main{overflow-x:clip}
 .logo span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (max-width:959px){.logo{font-size:1rem}.logo img{width:28px;height:28px}}
 @media (max-width:959px){.logo{font-size:.9rem;letter-spacing:0}.logo span{letter-spacing:.01em}.logo img{width:26px;height:26px}.hicons{gap:6px}.ibtn{width:38px;height:38px}}
+
+/* Емблеми марок */
+.brands{grid-template-columns:repeat(2,1fr);gap:6px}
+@media (min-width:480px){.brands{grid-template-columns:repeat(4,1fr)}}
+.brand{color:#2f5fa0;padding:18px 4px}
+.brand img{height:64px;max-width:70%;width:auto;object-fit:contain}
+.brand__w{display:flex;align-items:center;justify-content:center;height:64px;font:700 1.35rem var(--head);text-transform:uppercase;letter-spacing:.06em;color:var(--ink)}
+/* Підказка і кнопка нагору нижче */
+.install{bottom:calc(30px + env(safe-area-inset-bottom)) !important}
+@supports (-webkit-touch-callout:none){.install{bottom:calc(30px + env(safe-area-inset-bottom)) !important}.totop{bottom:calc(30px + env(safe-area-inset-bottom))}}
+.brand__w + span{display:none}

@@ -258,7 +258,7 @@
       <section class="wrap block"><div class="block__head"><h2>Послуги</h2><a href="#/services">Усі послуги</a></div>
         <div class="cards">${C.services.slice(0, 6).map(serviceCard).join("")}</div></section>
       <section class="wrap block"><div class="block__head"><h2>Марки авто</h2></div>
-        <div class="brands">${(C.brands || []).map(b => { const o = typeof b === "string" ? { name: b } : b; return `<div class="brand">${o.img ? `<img src="${esc(o.img)}" alt="">` : `<span class="brand__m">${esc(o.name.trim().charAt(0).toUpperCase())}</span>`}<span>${esc(o.name)}</span></div>`; }).join("")}</div>
+        <div class="brands">${(C.brands || []).map(b => { const o = typeof b === "string" ? { name: b } : b; return `<div class="brand">${o.img ? `<img src="${esc(o.img)}" alt="${esc(o.name)}" data-n="${esc(o.name)}">` : `<span class="brand__w">${esc(o.name)}</span>`}<span>${esc(o.name)}</span></div>`; }).join("")}</div>
         <p class="brands__more">${esc(C.brandsMore || "")}</p></section>
       <section class="wrap block"><div class="block__head"><h2>Коли час до електрика</h2></div>
         <div class="sym">${C.symptoms.map(x => `<div class="sym__i"><span class="sym__ic">${ic(x.icon, 1.7)}</span><div><b>${esc(x.t)}</b><span>${esc(x.d)}</span></div></div>`).join("")}</div>
@@ -362,6 +362,11 @@
   });
   route();
 
+  // Якщо файлу емблеми немає — показуємо назву марки замість порожнього місця
+  document.addEventListener("error", e => {
+    const t = e.target;
+    if (t && t.tagName === "IMG" && t.closest(".brand")) { const w = document.createElement("span"); w.className = "brand__w"; w.textContent = t.dataset.n || ""; t.replaceWith(w); }
+  }, true);
   // Круглі кнопки в шапці (телефон) і плаваючі кнопки
   $("#hicons").innerHTML = `<a class="ibtn ibtn--dark" href="${esc(C.contacts.telegram)}" aria-label="Telegram">${ic("chat", 1.8)}</a><a class="ibtn" href="#/contacts" aria-label="Адреса">${ic("pin", 1.8)}</a><a class="ibtn" href="tel:${esc(C.contacts.phone)}" aria-label="Подзвонити">${ic("phone", 1.8)}</a>`;
   const toTop = document.createElement("button");
