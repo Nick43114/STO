@@ -463,3 +463,50 @@ main{padding-bottom:24px}
   .pick-list--sel{grid-template-columns:1fr}
   .pick__body b{font-size:1rem}
 }
+
+/* ===== iOS / телефон: шапка як у референсі ===== */
+.site-header{padding-top:env(safe-area-inset-top)}
+.menu{top:calc(var(--bar-h) + 3px + env(safe-area-inset-top))}
+.burger{order:-1;margin:0 0 0 -9px}
+.logo{margin-right:auto}
+.bar__book,.hphone{display:none !important}
+.hicons{display:flex;gap:8px;flex:none}
+.ibtn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--y);color:var(--ink)}
+.ibtn svg{width:20px;height:20px;stroke:currentColor;fill:none}
+.ibtn--dark{background:#2b2f35;color:var(--y)}
+@media (max-width:380px){.logo span{font-size:.95rem}.hicons{gap:6px}.ibtn{width:36px;height:36px}}
+@media (min-width:960px){.hicons{display:none}.burger{order:0}.bar__book{display:inline-flex !important}.hphone{display:inline-flex !important}}
+
+/* Марки авто */
+.brands{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 6px}
+.brand{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 4px;text-align:center;font-weight:500;font-size:.9rem;color:#2f5fa0}
+.brand img{height:44px;max-width:80%;object-fit:contain}
+.brand__m{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;border:3px solid var(--ink);font:700 1.5rem var(--head);color:var(--ink)}
+.brands__more{margin:18px 0 0;text-align:center;font:700 1.4rem var(--head);color:#9a978f;text-transform:none;padding-bottom:14px;border-bottom:4px solid var(--y)}
+@media (min-width:640px){.brands{grid-template-columns:repeat(6,1fr)}}
+
+/* Кнопка «нагору» */
+.totop{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:30;width:52px;height:52px;border-radius:50%;border:3px solid var(--y);background:rgba(17,19,21,.85);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.totop[hidden]{display:none !important}
+.totop i{width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:13px solid var(--y)}
+@supports (-webkit-touch-callout:none){.totop{bottom:calc(84px + env(safe-area-inset-bottom))}}
+
+/* Підказка: компактна, кроки розкриваються за кнопкою */
+.install{padding:14px 16px 14px;max-height:none}
+.install__icon{width:44px;height:44px}
+.install__name{font-size:1rem}
+.install__text{font-size:.95rem;margin-top:2px}
+.install .btn{margin-top:10px;padding:12px}
+.install__steps{margin-top:10px;font-size:.9rem}
+@supports (-webkit-touch-callout:none){.install{bottom:calc(84px + env(safe-area-inset-bottom))}}
+
+/* Шапка героя на телефоні: ілюстрація вища */
+@media (max-width:959px){.hero__art{aspect-ratio:16/10}.hero h1{font-size:2.6rem}.hero__in{padding-top:30px}}
+
+/* Захист від горизонтальної прокрутки на iOS */
+html,body{overflow-x:clip;max-width:100%}
+main{overflow-x:clip}
+.logo{min-width:0;overflow:hidden;gap:8px}
+.logo span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:959px){.logo{font-size:1rem}.logo img{width:28px;height:28px}}
+@media (max-width:959px){.logo{font-size:.9rem;letter-spacing:0}.logo span{letter-spacing:.01em}.logo img{width:26px;height:26px}.hicons{gap:6px}.ibtn{width:38px;height:38px}}

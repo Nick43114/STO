@@ -257,6 +257,9 @@
         <div class="tiles">${C.categories.map(k => `<a class="tile" href="#/book?service=${encodeURIComponent(k.service)}"><img src="${esc(k.img)}" alt=""><span class="tile__cap"><span class="tile__ic">${ic(k.icon, 1.7)}</span><b>${esc(k.t)}</b><i aria-hidden="true">→</i></span></a>`).join("")}</div></section>
       <section class="wrap block"><div class="block__head"><h2>Послуги</h2><a href="#/services">Усі послуги</a></div>
         <div class="cards">${C.services.slice(0, 6).map(serviceCard).join("")}</div></section>
+      <section class="wrap block"><div class="block__head"><h2>Марки авто</h2></div>
+        <div class="brands">${(C.brands || []).map(b => { const o = typeof b === "string" ? { name: b } : b; return `<div class="brand">${o.img ? `<img src="${esc(o.img)}" alt="">` : `<span class="brand__m">${esc(o.name.trim().charAt(0).toUpperCase())}</span>`}<span>${esc(o.name)}</span></div>`; }).join("")}</div>
+        <p class="brands__more">${esc(C.brandsMore || "")}</p></section>
       <section class="wrap block"><div class="block__head"><h2>Коли час до електрика</h2></div>
         <div class="sym">${C.symptoms.map(x => `<div class="sym__i"><span class="sym__ic">${ic(x.icon, 1.7)}</span><div><b>${esc(x.t)}</b><span>${esc(x.d)}</span></div></div>`).join("")}</div>
         <p class="sym__cta"><a class="btn" href="#/book">Записатися на діагностику</a></p></section>
@@ -359,6 +362,14 @@
   });
   route();
 
+  // Круглі кнопки в шапці (телефон) і плаваючі кнопки
+  $("#hicons").innerHTML = `<a class="ibtn ibtn--dark" href="${esc(C.contacts.telegram)}" aria-label="Telegram">${ic("chat", 1.8)}</a><a class="ibtn" href="#/contacts" aria-label="Адреса">${ic("pin", 1.8)}</a><a class="ibtn" href="tel:${esc(C.contacts.phone)}" aria-label="Подзвонити">${ic("phone", 1.8)}</a>`;
+  const toTop = document.createElement("button");
+  toTop.className = "totop"; toTop.type = "button"; toTop.hidden = true; toTop.setAttribute("aria-label", "Нагору"); toTop.innerHTML = "<i></i>";
+  toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  document.body.appendChild(toTop);
+  window.addEventListener("scroll", () => { toTop.hidden = window.scrollY < 500; }, { passive: true });
+
   // ---------- Підказка «Додайте на головний екран» (лише на телефонах) ----------
   // Показується при кожному заході, поки застосунок НЕ доданий на головний екран.
   const FLAG = "sto_installed";
@@ -386,7 +397,7 @@
     if (!isMobile || alreadyAdded()) { banner.hidden = true; return; }
     const steps = $("#install-steps"), hint = $("#install-hint"), btn = $("#install-btn");
     if (deferredPrompt) { steps.hidden = true; hint.hidden = true; btn.hidden = false; }
-    else if (isIOS) { steps.hidden = false; hint.hidden = true; btn.hidden = true; }
+    else if (isIOS) { steps.hidden = true; hint.hidden = true; btn.hidden = false; btn.textContent = "Як додати"; }
     else {
       steps.hidden = true; btn.hidden = true; hint.hidden = false;
       hint.textContent = "Відкрийте меню браузера (⋮) і оберіть «Додати на головний екран» або «Встановити застосунок».";
@@ -396,7 +407,7 @@
   window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt = e; showBanner(); });
   window.addEventListener("appinstalled", () => { safeSet(FLAG, "1"); banner.hidden = true; deferredPrompt = null; });
   $("#install-btn").addEventListener("click", async () => {
-    if (!deferredPrompt) return;
+    if (!deferredPrompt) { const st = $("#install-steps"); st.hidden = !st.hidden; $("#install-btn").textContent = st.hidden ? "Як додати" : "Зрозуміло"; return; }
     deferredPrompt.prompt();
     const choice = await deferredPrompt.userChoice;
     deferredPrompt = null;

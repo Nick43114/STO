@@ -85,6 +85,10 @@ window.STUDIO_CONFIG = {
     { t: "Акумулятор",          icon: "battery", img: "img/svc-battery.jpg", service: "battery" }
   ],
 
+  // Марки авто (головна). Можна додати власні логотипи: { name: "Toyota", img: "img/brands/toyota.svg" }
+  brands: ["Toyota","Volkswagen","Ford","Nissan","Honda","Renault","Peugeot","Fiat","Citroen","Hyundai","Kia","Mazda","Skoda","Subaru","BMW","Mercedes","Opel","Audi","Mitsubishi","Lexus","Dacia","Volvo","Land Rover","Chevrolet"],
+  brandsMore: "І понад 100 інших марок",
+
   // Ознаки несправності (головна)
   symptoms: [
     { icon: "key",     t: "Авто не заводиться або заводиться важко", d: "Слабкий стартер, розряджений акумулятор або проблема із запалюванням." },
