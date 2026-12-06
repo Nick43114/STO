@@ -521,3 +521,4 @@ main{overflow-x:clip}
 .install{bottom:calc(30px + env(safe-area-inset-bottom)) !important}
 @supports (-webkit-touch-callout:none){.install{bottom:calc(30px + env(safe-area-inset-bottom)) !important}.totop{bottom:calc(30px + env(safe-area-inset-bottom))}}
 .brand__w + span{display:none}
+.brand img{height:72px;width:auto;max-width:80%;object-fit:contain}

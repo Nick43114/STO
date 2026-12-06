@@ -1,4 +1,4 @@
-const CACHE = "sto-v12";
+const CACHE = "sto-v14";
 const SHELL = ["./", "index.html", "styles.css", "app.js", "config.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "img/hero.svg", "img/hero2.svg", "img/svc-battery.jpg", "img/svc-diag.jpg", "img/svc-elec.jpg", "img/svc-gen.jpg", "img/svc-starter.jpg", "img/svc-tire-change.svg", "img/svc-tire-season.svg", "img/svc-wiring.jpg", "img/team-1.svg", "img/team-2.svg", "img/team-3.svg"];
 
 self.addEventListener("install", e => {

@@ -85,16 +85,16 @@ window.STUDIO_CONFIG = {
     { t: "Акумулятор",          icon: "battery", img: "img/svc-battery.jpg", service: "battery" }
   ],
 
-  // Марки авто (головна). Можна додати власні логотипи: { name: "Toyota", img: "img/brands/toyota.svg" }
+  // Марки авто (головна). Можна додати власні логотипи: { name: "Toyota", img: "img/brands/toyota.png" }
   brands: [
-    { name: "Skoda",      img: "img/brands/skoda.svg" },
-    { name: "Volkswagen", img: "img/brands/volkswagen.svg" },
-    { name: "Renault",    img: "img/brands/renault.svg" },
-    { name: "Toyota",     img: "img/brands/toyota.svg" },
-    { name: "BMW",        img: "img/brands/bmw.svg" },
-    { name: "Mercedes",   img: "img/brands/mercedes.svg" },
-    { name: "Chevrolet",  img: "img/brands/chevrolet.svg" },
-    { name: "Audi",       img: "img/brands/audi.svg" }
+    { name: "Skoda",      img: "img/brands/skoda.png" },
+    { name: "Volkswagen", img: "img/brands/volkswagen.png" },
+    { name: "Renault",    img: "img/brands/renault.png" },
+    { name: "Toyota",     img: "img/brands/toyota.png" },
+    { name: "BMW",        img: "img/brands/bmw.png" },
+    { name: "Mercedes",   img: "img/brands/mercedes.png" },
+    { name: "Chevrolet",  img: "img/brands/chevrolet.png" },
+    { name: "Audi",       img: "img/brands/audi.png" }
   ],
   brandsMore: "І понад 100 інших марок",
 
