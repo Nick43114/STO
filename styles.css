@@ -556,3 +556,30 @@ main{overflow-x:clip}
   .install{left:12px !important;right:12px !important;bottom:calc(96px + env(safe-area-inset-bottom)) !important}
   body.noscroll .install{display:none !important}
 }
+
+/* Плавний перехід фото → контент (телефон) */
+@media (max-width:959px){
+  .hero{padding-bottom:44px}
+  .hero__art{aspect-ratio:4/3;margin-top:-18px;
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.55) 18%,#000 42%,#000 60%,transparent 100%);
+            mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.55) 18%,#000 42%,#000 60%,transparent 100%)}
+  .strip{position:relative;z-index:2;margin:-52px 16px 0;border:1px solid var(--line);box-shadow:0 14px 34px rgba(0,0,0,.22)}
+}
+
+/* ПК: фото плавно переходить у фон сторінки, картка графіка накладається */
+@media (min-width:960px){
+  .hero{background:linear-gradient(to bottom,#111315 0,#111315 62%,#f3f1ec 100%)}
+  .hero__art{-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 52%,transparent 92%);mask-image:linear-gradient(to bottom,#000 0,#000 52%,transparent 92%)}
+  .hero::before{background:linear-gradient(90deg,#111315 0%,rgba(17,19,21,.92) 32%,rgba(17,19,21,.35) 70%,rgba(17,19,21,.2) 100%),linear-gradient(to bottom,transparent 55%,#f3f1ec 100%)}
+  .hero__in{padding-bottom:150px}
+  .strip{position:relative;z-index:2;margin-top:-70px;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+}
+@media (min-width:960px){
+  .hero{background:linear-gradient(to bottom,#111315 0,#111315 55%,#f3f1ec 92%)}
+  .hero__art{-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 45%,transparent 80%);mask-image:linear-gradient(to bottom,#000 0,#000 45%,transparent 80%)}
+  .hero::before{background:linear-gradient(90deg,#111315 0%,rgba(17,19,21,.92) 32%,rgba(17,19,21,.35) 70%,rgba(17,19,21,.2) 100%),linear-gradient(to bottom,transparent 50%,#f3f1ec 92%)}
+}
+@media (min-width:960px){
+  .hero::before{background:linear-gradient(to bottom,transparent 55%,#f3f1ec 93%),linear-gradient(90deg,#111315 0%,rgba(17,19,21,.92) 32%,rgba(17,19,21,.35) 70%,rgba(17,19,21,.2) 100%)}
+  .hero{background:linear-gradient(to bottom,#111315 0,#111315 55%,#f3f1ec 93%)}
+}
