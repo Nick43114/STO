@@ -276,8 +276,6 @@
           <div class="stat"><b data-count="${C.bookingDaysAhead}">0</b><span>днів<br>запис наперед</span></div></div>
         <ol class="tl__list">${C.steps.map((st, i) => `<li class="tl__i"><span class="tl__n">0${i + 1}</span>
           <div class="tl__card"><div><h3>${esc(st.t)}</h3><p>${esc(st.d)}</p></div>${st.btn ? `<a class="btn btn--sm" href="${esc(st.btn.href)}">${esc(st.btn.label)}</a>` : ""}</div></li>`).join("")}</ol></div></section>
-      <section class="wrap block"><div class="block__head"><h2>Наші майстри</h2></div>
-        <div class="team">${C.team.map(m => `<article class="member"><img src="${esc(m.img)}" alt="${esc(m.role)}"><div><b>${esc(m.role)}</b><span>${esc(m.text)}</span></div></article>`).join("")}</div></section>
       <section class="feat"><div class="wrap"><div class="block__head"><h2>Чому ми</h2></div>
         <div class="adv">${C.advantages.map((a, i) => `<div class="adv__i">${ic(["clock", "shield", "chat", "zap"][i % 4], 1.5)}<div><b>${esc(a.title)}</b><span>${esc(a.text)}</span></div></div>`).join("")}</div></div></section>
       <section class="cta"><div class="wrap"><div><h2>Потрібна допомога з авто?</h2><p>Запишіться на зручну годину або зателефонуйте.</p></div>
